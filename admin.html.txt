@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIỆN KIỂM SÁT NHÂN DÂN TỈNH NINH BÌNH - KHU VỰC 2 | Bảng Điều Khiển Ban Tổ Chức</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #edf2f7; padding: 20px; color: #2d3748; margin: 0; }
+    .container { max-width: 1350px; margin: 0 auto; }
+    .card { background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin-bottom: 20px; }
+
+    .top-agency-bar {
+      display: grid;
+      grid-template-columns: 64px 1fr 64px;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(90deg, #0f294a 0%, #1e3a8a 50%, #0f294a 100%);
+      border-bottom: 3px solid #eab308;
+      border-radius: 10px;
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 10px rgba(15, 41, 74, 0.15);
+    }
+
+    .agency-media-box {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1.5px solid #eab308;
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    .agency-media-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .agency-media-box.photo-box img {
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    .agency-fallback {
+      display: none;
+      font-size: 10px;
+      font-weight: 700;
+      color: #0f294a;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .agency-center-text {
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .agency-line-top,
+    .agency-line-bottom {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 18px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      line-height: 1.3;
+    }
+
+    .agency-line-bottom {
+      color: #fde047;
+      margin-top: 2px;
+    }
+    
+    h2 { color: #2b6cb0; margin-top: 0; text-align: center; text-transform: uppercase; font-size: 20px; }
+    
+    .status-badge { display: inline-block; padding: 6px 18px; border-radius: 20px; font-weight: bold; margin: 10px 0; font-size: 15px; }
+    .status-WAITING { background: #feebc8; color: #c05621; border: 1px solid #fbd38d; }
+    .status-STARTED { background: #c6f6d5; color: #22543d; border: 1px solid #9ae6b4; }
+    
+    .btn { padding: 10px 20px; font-size: 15px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; margin: 5px; color: white; transition: all 0.2s; }
+    .btn-start { background-color: #38a169; }
+    .btn-start:hover { background-color: #2f855a; }
+    .btn-start:disabled { background-color: #a0aec0; cursor: not-allowed; }
+    .btn-reset { background-color: #e53e3e; }
+    .btn-reset:hover { background-color: #c53030; }
+
+    .btn-delete {
+      background-color: #e53e3e;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-delete:hover { background-color: #9b2c2c; }
+
+    .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 15px; }
+    .summary-card { background: #f7fafc; border: 1px solid #e2e8f0; padding: 15px; border-radius: 8px; text-align: center; }
+    .summary-card .val { font-size: 28px; font-weight: bold; margin-top: 5px; }
+    .val-total { color: #3182ce; }
+    .val-waiting { color: #dd6b20; }
+    .val-doing { color: #d69e2e; }
+    .val-finished { color: #38a169; }
+
+    .counter-box { font-size: 28px; font-weight: bold; color: #3182ce; }
+    .violation-counter { color: #e53e3e; }
+
+    .filter-bar { display: flex; gap: 10px; margin-bottom: 12px; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
+    .search-input { padding: 8px 12px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 14px; width: 220px; outline: none; }
+    .filter-select { padding: 8px 12px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 14px; outline: none; }
+
+    .table-container { max-height: 420px; overflow-y: auto; margin-top: 10px; border: 1px solid #e2e8f0; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 10px 14px; border-bottom: 1px solid #edf2f7; font-size: 14px; vertical-align: middle; }
+    th { background-color: #f7fafc; color: #4a5568; position: sticky; top: 0; z-index: 10; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+    tr:nth-child(even) { background-color: #f8fafc; }
+
+    .st-status-tag {
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: bold;
+      display: inline-block;
+    }
+    .st-WAITING { background-color: #edf2f7; color: #4a5568; border: 1px solid #cbd5e0; }
+    .st-DOING { background-color: #feebc8; color: #c05621; border: 1px solid #fbd38d; }
+    .st-FINISHED { background-color: #c6f6d5; color: #22543d; border: 1px solid #9ae6b4; }
+
+    .violation-tag {
+      background-color: #fed7d7;
+      color: #9b2c2c;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 12px;
+      display: inline-block;
+      border: 1px solid #feb2b2;
+    }
+    .violation-row { background-color: #fff5f5 !important; }
+    
+    .user-highlight { color: #c53030; font-weight: 700; font-size: 15px; }
+
+    .detail-box {
+      font-size: 13px;
+      color: #4a5568;
+      background: #ffffff;
+      padding: 6px 10px;
+      border-radius: 4px;
+      border: 1px solid #cbd5e0;
+      word-break: break-word;
+    }
+
+    @media (max-width: 900px) {
+      .summary-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 10px; }
+      .card { padding: 16px; }
+      .top-agency-bar { grid-template-columns: 48px 1fr 48px; gap: 8px; padding: 8px 10px; }
+      .agency-media-box { width: 46px; height: 46px; }
+      .agency-line-top,
+      .agency-line-bottom { font-size: 13.5px; }
+      .summary-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  
+  <div class="card" style="text-align: center;">
+    <div class="top-agency-bar">
+      <div class="agency-media-box" title="Logo Viện kiểm sát">
+        <img
+          id="adminVksLogoImg"
+          src="./assets/logo-vks.png"
+          alt="Logo Viện kiểm sát"
+          onerror="this.style.display='none'; document.getElementById('adminVksLogoFallback').style.display='block';"
+        />
+        <span id="adminVksLogoFallback" class="agency-fallback">LOGO<br>VKS</span>
+      </div>
+
+      <div class="agency-center-text">
+        <div class="agency-line-top" id="adminAgencyTopLine">Viện kiểm sát nhân dân tỉnh Ninh Bình</div>
+        <div class="agency-line-bottom" id="adminAgencyBottomLine">Viện kiểm sát nhân dân Khu vực 2</div>
+      </div>
+
+      <div class="agency-media-box photo-box" title="Ảnh đại diện cơ quan">
+        <img
+          id="adminAgencyImg"
+          src="./assets/anh-co-quan.jpg"
+          alt="Ảnh đại diện cơ quan"
+          onerror="this.style.display='none'; document.getElementById('adminAgencyFallback').style.display='block';"
+        />
+        <span id="adminAgencyFallback" class="agency-fallback">ẢNH<br>CƠ QUAN</span>
+      </div>
+    </div>
+
+    <h2>BẢNG ĐIỀU KHIỂN CUỘC THI &amp; GIÁM SÁT REAL-TIME</h2>
+    <p>Trạng thái hiện tại: <span id="statusBadge" class="status-badge status-WAITING">⏳ ĐANG TRONG PHÒNG CHỜ</span></p>
+    
+    <div style="margin-top: 15px;">
+      <button class="btn btn-start" id="btnStart" onclick="changeStatus('STARTED')">▶ BẮT ĐẦU CUỘC THI</button>
+      <button class="btn btn-reset" onclick="changeStatus('WAITING')">↺ TRỞ VỀ PHÒNG CHỜ &amp; RESET</button>
+      <button class="btn" style="background-color:#2b6cb0;" onclick="exportLeaderboardNow()">📊 CẬP NHẬT BẢNG XẾP HẠNG SHEET</button>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div style="font-size:13px; color:#718096; font-weight:600;">TỔNG THÍ SINH</div>
+        <div class="val val-total" id="sumTotal">0</div>
+      </div>
+      <div class="summary-card">
+        <div style="font-size:13px; color:#718096; font-weight:600;">TRONG PHÒNG CHỜ</div>
+        <div class="val val-waiting" id="sumWaiting">0</div>
+      </div>
+      <div class="summary-card">
+        <div style="font-size:13px; color:#718096; font-weight:600;">ĐANG LÀM BÀI</div>
+        <div class="val val-doing" id="sumDoing">0</div>
+      </div>
+      <div class="summary-card">
+        <div style="font-size:13px; color:#718096; font-weight:600;">ĐÃ HOÀN THÀNH</div>
+        <div class="val val-finished" id="sumFinished">0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="border-top: 5px solid #e53e3e;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 10px;">
+      <div>
+        <h3 style="margin: 0; color: #c53030;">⚠️ BẢNG GIÁM SÁT VI PHẠM (CHUYỂN TAB / F12 / COPY-PASTE)</h3>
+        <small style="color: #718096;">Hệ thống tự động cập nhật nhật ký cảnh báo từ trình duyệt thí sinh (mới nhất lên đầu)</small>
+      </div>
+      <div>
+        <span style="font-size: 14px; color: #718096;">Tổng lượt vi phạm:</span>
+        <span class="counter-box violation-counter" id="violationCount">0</span>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 110px;">Thời Gian</th>
+            <th style="width: 180px;">Thí Sinh Vi Phạm</th>
+            <th style="width: 140px;">Đơn Vị</th>
+            <th style="width: 170px;">Hành Vi Phát Hiện</th>
+            <th>Chi Tiết Ghi Nhận</th>
+          </tr>
+        </thead>
+        <tbody id="violationTableBody">
+          <tr>
+            <td colspan="5" style="text-align: center; color: #a0aec0; padding: 20px;">Chưa ghi nhận vi phạm nào từ thí sinh...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 10px;">
+      <h3 style="margin: 0; color: #2d3748;">📋 BẢNG TRẠNG THÁI &amp; TIẾN ĐỘ THÍ SINH</h3>
+      <div>
+        <span style="font-size: 14px; color: #718096;">Danh sách thí sinh:</span>
+        <span class="counter-box" id="studentCount">0</span>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <input type="text" id="searchBox" class="search-input" placeholder="🔍 Tìm tên hoặc đơn vị..." oninput="filterAndRenderLobby()">
+      <select id="statusFilter" class="filter-select" onchange="filterAndRenderLobby()">
+        <option value="ALL">Tất cả trạng thái</option>
+        <option value="WAITING">Trong phòng chờ</option>
+        <option value="DOING">Đang làm bài</option>
+        <option value="FINISHED">Đã hoàn thành</option>
+      </select>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 40px;">STT</th>
+            <th>Họ và Tên</th>
+            <th>Đơn Vị</th>
+            <th style="width: 130px;">Trạng Thái</th>
+            <th style="width: 110px;">Số Câu Đã Làm</th>
+            <th style="width: 80px;">Điểm</th>
+            <th style="width: 110px;">Thời Gian Làm</th>
+            <th style="width: 130px;">Thời Gian Vào</th>
+            <th style="width: 100px; text-align: center;">Thao Tác</th>
+          </tr>
+        </thead>
+        <tbody id="lobbyTableBody">
+          <tr>
+            <td colspan="9" style="text-align: center; color: #a0aec0; padding: 20px;">Chưa có thí sinh nào vào hệ thống...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Thay link Web App /exec của Google Apps Script vào đây:
+  const API_URL = 'https://script.google.com/macros/s/AKfycbyJUeW11PyNTXjV9uEq6e9KgsAcZV-nPeKKwJwWlYnmGuyxeU55rTLM7dlnSxwaJQoK/exec';
+  let refreshInterval = null;
+  let rawLobbyList = [];
+  let rawViolationsList = [];
+
+  function callAppsScript(action, payloadObj) {
+    return new Promise((resolve, reject) => {
+      if (!API_URL || API_URL === 'YOUR_WEB_APP_EXEC_URL') {
+        reject(new Error('Chưa cấu hình API_URL của Google Apps Script Web App.'));
+        return;
+      }
+
+      const cbName = 'admin_cb_' + action + '_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+      const script = document.createElement('script');
+
+      const timeoutId = setTimeout(() => {
+        cleanup();
+        reject(new Error('Hết thời gian chờ phản hồi từ máy chủ (' + action + ').'));
+      }, 20000);
+
+      function cleanup() {
+        clearTimeout(timeoutId);
+        delete window[cbName];
+        if (script.parentNode) script.parentNode.removeChild(script);
+      }
+
+      window[cbName] = function(data) {
+        cleanup();
+        resolve(data);
+      };
+
+      script.onerror = function() {
+        cleanup();
+        reject(new Error('Không thể kết nối tới Web App URL (' + action + ').'));
+      };
+
+      const encodedPayload = payloadObj ? encodeURIComponent(JSON.stringify(payloadObj)) : '';
+      const sep = API_URL.indexOf('?') > -1 ? '&' : '?';
+      script.src = `${API_URL}${sep}action=${encodeURIComponent(action)}&payload=${encodedPayload}&callback=${cbName}`;
+      document.body.appendChild(script);
+    });
+  }
+
+  function applyAdminBranding() {
+    callAppsScript('getBrandingConfig').then(cfg => {
+      if (!cfg) return;
+      if (cfg.agencyTopLine) document.getElementById('adminAgencyTopLine').innerText = cfg.agencyTopLine;
+      if (cfg.agencyBottomLine) document.getElementById('adminAgencyBottomLine').innerText = cfg.agencyBottomLine;
+      if (cfg.logoUrl) {
+        const logoEl = document.getElementById('adminVksLogoImg');
+        logoEl.src = cfg.logoUrl;
+        logoEl.style.display = 'block';
+        document.getElementById('adminVksLogoFallback').style.display = 'none';
+      }
+      if (cfg.agencyPhotoUrl) {
+        const photoEl = document.getElementById('adminAgencyImg');
+        photoEl.src = cfg.agencyPhotoUrl;
+        photoEl.style.display = 'block';
+        document.getElementById('adminAgencyFallback').style.display = 'none';
+      }
+    }).catch(() => {});
+  }
+
+  function initAdmin() {
+    applyAdminBranding();
+    loadData();
+    refreshInterval = setInterval(loadData, 4000);
+  }
+
+  function loadData() {
+    callAppsScript('getQuizStatus').then(res => updateUIStatus(res ? res.status : 'WAITING')).catch(() => {});
+    callAppsScript('getLobbyList').then(res => handleLobbyData(res && res.list ? res.list : [])).catch(() => {});
+    callAppsScript('getViolationsList').then(res => renderViolationsList(res && res.list ? res.list : [])).catch(() => {});
+  }
+
+  function changeStatus(newStatus) {
+    if (newStatus === 'WAITING' && !confirm('Bạn có chắc muốn Reset cuộc thi? Trạng thái tất cả thí sinh sẽ trở về phòng chờ!')) {
+      return;
+    }
+    callAppsScript('setQuizStatus', { status: newStatus })
+      .then(res => {
+        updateUIStatus(res ? res.status : newStatus);
+        loadData();
+      })
+      .catch(err => alert('Lỗi đổi trạng thái: ' + (err.message || err)));
+  }
+
+  function exportLeaderboardNow() {
+    callAppsScript('exportLeaderboardToSheet')
+      .then(res => {
+        if (res && res.success) {
+          alert('Đã cập nhật trang tính "' + res.sheetName + '" (' + res.count + ' lượt thi).');
+        } else {
+          alert('Không thể xuất bảng xếp hạng: ' + (res && res.error ? res.error : 'Lỗi không xác định'));
+        }
+      })
+      .catch(err => alert('Lỗi xuất bảng xếp hạng: ' + (err.message || err)));
+  }
+
+  function removeStudent(encodedName, encodedClass) {
+    const fullName = decodeURIComponent(encodedName || '');
+    const className = decodeURIComponent(encodedClass || '');
+
+    if (confirm(`Xác nhận xóa thí sinh "${fullName}" (${className}) khỏi danh sách?\n\nThao tác này cho phép thí sinh điền lại thông tin chính xác trên máy của mình.`)) {
+      callAppsScript('deleteStudent', { fullName, className })
+        .then(res => {
+          if (res && res.success) {
+            alert(res.message);
+            loadData();
+          } else {
+            alert(res ? res.message : "Có lỗi xảy ra khi xóa thí sinh.");
+          }
+        })
+        .catch(err => alert('Lỗi khi xóa thí sinh: ' + (err.message || err)));
+    }
+  }
+
+  function updateUIStatus(status) {
+    const badge = document.getElementById('statusBadge');
+    const btnStart = document.getElementById('btnStart');
+    
+    if (status === 'STARTED') {
+      badge.className = 'status-badge status-STARTED';
+      badge.innerText = '▶ CUỘC THI ĐANG DIỄN RA';
+      if (btnStart) btnStart.disabled = true;
+    } else {
+      badge.className = 'status-badge status-WAITING';
+      badge.innerText = '⏳ ĐANG TRONG PHÒNG CHỜ';
+      if (btnStart) btnStart.disabled = false;
+    }
+  }
+
+  function handleLobbyData(list) {
+    rawLobbyList = list || [];
+    filterAndRenderLobby();
+  }
+
+  function filterAndRenderLobby() {
+    const countEl = document.getElementById('studentCount');
+    const tbody = document.getElementById('lobbyTableBody');
+    const searchVal = document.getElementById('searchBox').value.trim().toLowerCase();
+    const filterVal = document.getElementById('statusFilter').value;
+
+    const total = rawLobbyList.length;
+    countEl.innerText = total;
+
+    let waitingCount = 0;
+    let doingCount = 0;
+    let finishedCount = 0;
+
+    rawLobbyList.forEach(st => {
+      if (st.status === 'FINISHED') finishedCount++;
+      else if (st.status === 'DOING') doingCount++;
+      else waitingCount++;
+    });
+
+    updateSummary(total, waitingCount, doingCount, finishedCount);
+
+    let filteredList = rawLobbyList.filter(st => {
+      const matchSearch = (st.fullName || '').toLowerCase().includes(searchVal) || (st.className || '').toLowerCase().includes(searchVal);
+      const matchStatus = (filterVal === 'ALL') || (st.status === filterVal) || (filterVal === 'WAITING' && !st.status);
+      return matchSearch && matchStatus;
+    });
+
+    if (filteredList.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; color: #a0aec0; padding: 20px;">Không tìm thấy dữ liệu thí sinh phù hợp...</td></tr>';
+      return;
+    }
+
+    let html = '';
+    const reversed = [...filteredList].reverse();
+    reversed.forEach((st, i) => {
+      let statusTag = '';
+      let progressText = '---';
+      let scoreText = '---';
+      let timeTakenText = '---';
+
+      if (st.status === 'FINISHED') {
+        statusTag = '<span class="st-status-tag st-FINISHED">✓ Đã Hoàn Thành</span>';
+        progressText = `<strong style="color:#22543d;">${st.answeredCount || 0}/${st.totalQuestions || 0}</strong>`;
+        scoreText = `<strong style="color:#2b6cb0; font-size:15px;">${st.score !== undefined ? st.score : '---'}</strong>`;
+        timeTakenText = `<span style="color:#4a5568;">${st.timeTakenStr || '---'}</span>`;
+      } else if (st.status === 'DOING') {
+        statusTag = '<span class="st-status-tag st-DOING">✍️ Đang Làm Bài</span>';
+        progressText = `<strong style="color:#c05621;">${st.answeredCount || 0}/${st.totalQuestions || 0}</strong>`;
+      } else {
+        statusTag = '<span class="st-status-tag st-WAITING">⏳ Trong Phòng Chờ</span>';
+        progressText = '0 câu';
+      }
+
+      const safeEncodedName = encodeURIComponent(st.fullName || '');
+      const safeEncodedClass = encodeURIComponent(st.className || '');
+
+      html += `
+        <tr>
+          <td>${filteredList.length - i}</td>
+          <td><strong>${st.fullName}</strong></td>
+          <td>${st.className}</td>
+          <td>${statusTag}</td>
+          <td>${progressText}</td>
+          <td>${scoreText}</td>
+          <td>${timeTakenText}</td>
+          <td>${st.time || '---'}</td>
+          <td style="text-align: center;">
+            <button class="btn-delete" title="Xóa tên để thí sinh nhập lại" onclick="removeStudent('${safeEncodedName}', '${safeEncodedClass}')">❌ Xóa</button>
+          </td>
+        </tr>
+      `;
+    });
+    
+    tbody.innerHTML = html;
+  }
+
+  function updateSummary(total, waiting, doing, finished) {
+    document.getElementById('sumTotal').innerText = total;
+    document.getElementById('sumWaiting').innerText = waiting;
+    document.getElementById('sumDoing').innerText = doing;
+    document.getElementById('sumFinished').innerText = finished;
+  }
+
+  function renderViolationsList(list) {
+    rawViolationsList = list || [];
+    const countEl = document.getElementById('violationCount');
+    const tbody = document.getElementById('violationTableBody');
+
+    countEl.innerText = rawViolationsList.length;
+
+    if (rawViolationsList.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #a0aec0; padding: 20px;">Chưa ghi nhận vi phạm nào từ thí sinh...</td></tr>';
+      return;
+    }
+
+    let html = '';
+    rawViolationsList.forEach(v => {
+      html += `
+        <tr class="violation-row">
+          <td><small style="font-weight:600; color:#718096;">${v.time}</small></td>
+          <td><span class="user-highlight">${v.fullName}</span></td>
+          <td><strong>${v.className}</strong></td>
+          <td><span class="violation-tag">${v.action}</span></td>
+          <td>
+            <div class="detail-box">
+              ${v.detail}
+            </div>
+          </td>
+        </tr>
+      `;
+    });
+    tbody.innerHTML = html;
+  }
+
+  window.onload = initAdmin;
+</script>
+</body>
+</html>
